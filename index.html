@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中式英语体检器 · Chinglish Checker</title>
+<meta name="description" content="贴一段英文，找出其中由中文思维导致的表达：逐条说明为什么错、母语者怎么说，并给出一个中式英语指数。">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23c2482f'/><text x='32' y='46' font-size='34' font-family='Georgia,serif' text-anchor='middle' fill='%23fffdf9'>中</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">CHINGLISH CHECKER</p>
+    <h1>中式英语体检器</h1>
+    <p class="lede">贴一段英文，看看哪些地方是「中文思维」在说话。</p>
+    <p class="meta">
+      <span id="ruleCount">—</span> 条规则 ·
+      逐条解释汉语负迁移 ·
+      纯本地运行，不上传任何文字
+    </p>
+  </div>
+</header>
+
+<main class="wrap shell">
+
+  <!-- 输入 -->
+  <section class="pane pane-input" aria-label="输入区">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">你的英文</span>
+        <span class="counter" id="counter">0 词</span>
+      </div>
+      <textarea id="essay" spellcheck="false" placeholder="把英语作文、段落或句子粘贴到这里……&#10;&#10;也可以点下面的「填入示例」先看效果。"></textarea>
+      <div class="actions">
+        <button id="run" class="btn btn-primary" type="button">开始体检</button>
+        <button id="sample" class="btn" type="button">填入示例</button>
+        <button id="clear" class="btn btn-ghost" type="button">清空</button>
+      </div>
+      <p class="hint">Ctrl / ⌘ + Enter 也能直接体检</p>
+    </div>
+  </section>
+
+  <!-- 报告 -->
+  <section class="pane pane-report" id="report" aria-label="体检报告" hidden>
+
+    <div class="score-block">
+      <div class="ring-wrap">
+        <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="ring-label">
+          <span class="score-num" id="scoreNum">0</span>
+          <span class="score-unit">中式指数</span>
+        </div>
+      </div>
+      <div class="score-text">
+        <h2 class="grade" id="gradeName">—</h2>
+        <p class="grade-desc" id="gradeDesc">—</p>
+        <ul class="stats" id="stats"></ul>
+      </div>
+    </div>
+
+    <div class="block" id="catBlock">
+      <h3 class="block-title">问题分布</h3>
+      <div class="cats" id="cats"></div>
+    </div>
+
+    <div class="block" id="markedBlock">
+      <h3 class="block-title">标出的位置 <span class="block-sub">点一下可以跳到对应说明</span></h3>
+      <div class="marked" id="marked"></div>
+    </div>
+
+    <div class="block" id="findingsBlock">
+      <h3 class="block-title">逐条说明 <span class="block-sub" id="findingCount"></span></h3>
+      <div class="findings" id="findings"></div>
+    </div>
+
+    <div class="block" id="rewriteBlock">
+      <h3 class="block-title">改写建议 <span class="block-sub">只替换能够确定的搭配，句法问题请按上面的说明自己调整</span></h3>
+      <div class="rewrite" id="rewrite"></div>
+      <div class="actions">
+        <button id="copyRewrite" class="btn btn-small" type="button">复制改写版</button>
+        <button id="copyReport" class="btn btn-small" type="button">复制完整报告</button>
+      </div>
+    </div>
+
+    <p class="empty" id="cleanNote" hidden>
+      没有检测到明显的中式表达。这不代表文章完美，只说明它没有踩到规则库里那些高频的中文痕迹。
+    </p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>
+      规则库基于二语习得中的「母语迁移」（L1 transfer）现象整理，覆盖
+      <strong>句法结构、语法一致、词语搭配、冠词、介词、词形词性、可数性、冗余赘余、直译痕迹、语气套话、格式规范</strong>
+      十一类。规则是人工编写的，不是语法分析器，误报漏报都在所难免。
+    </p>
+    <p class="foot-sub">纯静态页面 · 无后端 · 无依赖 · 可直接部署到 GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="rules.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

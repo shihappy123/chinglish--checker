@@ -1,0 +1,17 @@
+{
+  "name": "chinglish-checker",
+  "version": "1.0.0",
+  "description": "中式英语体检器：找出英文里由中文思维导致的表达，逐条解释原因，并给出中式英语指数。",
+  "private": true,
+  "scripts": {
+    "test": "node tests/engine.test.js",
+    "start": "python -m http.server 8000"
+  },
+  "keywords": [
+    "chinglish",
+    "l1-transfer",
+    "english-learning",
+    "writing-feedback"
+  ],
+  "license": "MIT"
+}

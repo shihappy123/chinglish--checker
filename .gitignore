@@ -1,0 +1,15 @@
+# 临时调试文件（截图、探针脚本、浏览器 profile 等，统一用下划线开头）
+_*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 依赖（本项目无依赖，防止误提交）
+node_modules/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
